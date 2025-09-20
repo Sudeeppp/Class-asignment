@@ -1,0 +1,289 @@
+/* *{
+    margin: 0%;
+    padding: 0%;
+    background-color:rgb(217, 230, 241);
+}
+.header{
+    display: flex;
+    margin-top: 10%;
+    
+}
+
+.box{
+margin-left: 18%;
+margin-top: 3%;
+    
+}
+.box h1{
+    color: rgb(37, 37, 232);
+    font-size: 60px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.box p{
+    font-size: 30px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+}
+.con{ 
+  border: solid 0px black;
+  box-shadow: 0px 0px 15px grey;
+  height: 360px;
+  width: 380px;
+  border-radius: 10px;
+  margin-left: 6%;
+  background: white;
+}
+.box1 {
+    margin-left: 5%;
+    margin-top: 1rem;
+    background-color: white;
+}
+.box1 input{
+    height: 55px;
+    width: 320px;
+    font-size: 16px;
+    border-radius: 10px;
+    padding-left: 20px;
+    background-color: white;
+}
+.log{
+    background: rgb(56, 56, 234);
+    color: white;
+    border: solid 1px black;
+    height: 40px;
+    width: 340px;
+    font-size: 25px;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    border-radius: 10px;
+    padding-top: 3%;
+    text-align: center;
+}
+.fog{
+    background-color: white;
+    color: rgb(88, 88, 205);
+    padding-left: 29%;
+    padding-top: 3%;
+    font-size: 15px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.box1 hr{
+     width: 340px;
+}
+.cre{
+    border: solid 1px black;
+    border-radius: 10px;
+    height: 32px;
+    width: 200px;
+    margin-top: 5%;
+    margin-left: 22%;
+    text-align: center;
+    padding-top: 3%;
+    background: rgb(12, 184, 12);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+} */
+
+
+/* .container {
+  width: 50%;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+#output {
+  margin-top: 20px;
+}
+ */
+
+
+
+
+ /* Task 5: Styling and Design */
+
+/* body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-color: #007bff;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+.form-section {
+  background-color: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.display-section {
+  background-color: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.student {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+/* Task 6: JavaScript Functionality */
+
+/* .scrollable {
+  max-height: 300px;
+  overflow-y: auto;
+} */ */
+
+
+
+
+/* Task 5: Styling and Design */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-color: #007bff;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+.form-section {
+  background-color: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.display-section {
+  background-color: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.student {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+/* Task 6: JavaScript Functionality */
+
+.scrollable {
+  max-height: 300px;
+  overflow-y: auto;
+}

@@ -1,0 +1,305 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="sty.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Student Registration Form</h2>
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="id">ID:</label>
+                <input type="text" id="id" name="id" required>
+            </div>
+            <div class="form-group">
+                <label for="class">Class:</label>
+                <input type="text" id="class" name="class" required>
+            </div>
+            <div class="form-group">
+                <label for="rollNumber">Roll Number:</label>
+                <input type="text" id="rollNumber" name="rollNumber" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="message"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        form {
+            width: 300px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="registrationForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br>
+
+        <label for="id">ID:</label>
+        <input type="text" id="id" name="id" required><br>
+
+        <label for="contactNo">Contact No:</label>
+        <input type="tel" id="contactNo" name="contactNo" required pattern="[0-9]{10}"><br>
+
+        <input type="submit" value="Register">
+    </form>
+
+    <div id="registeredStudents"></div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+
+            // Get form values
+            var name = document.getElementById('name').value;
+            var id = document.getElementById('id').value;
+            var contactNo = document.getElementById('contactNo').value;
+
+            // Display the registered student
+            var registeredStudentsDiv = document.getElementById('registeredStudents');
+            registeredStudentsDiv.innerHTML += '<p>Name: ' + name + '<br>ID: ' + id + '<br>Contact No: ' + contactNo + '</p>';
+
+            // Clear the form fields
+            document.getElementById('name').value = '';
+            document.getElementById('id').value = '';
+            document.getElementById('contactNo').value = '';
+        });
+    </script>
+
+</body>
+
+</html> -->
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="sty.css">
+</head>
+
+<body>
+    <header>
+        <h1>Student Registration System</h1>
+        <nav>
+            <ul>
+                <li><a href="#" id="registrationLink">Registration</a></li>
+                <li><a href="#" id="displayLink">Display Records</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="registrationSection">
+        <h2>Registration Form</h2>
+        <form id="studentForm">
+            <label for="studentName">Student Name:</label>
+            <input type="text" id="studentName" name="studentName" required>
+
+            <label for="studentID">Student ID:</label>
+            <input type="number" id="studentID" name="studentID" required>
+
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="contactNo">Contact No:</label>
+            <input type="tel" id="contactNo" name="contactNo" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <div id="displaySection" style="display:none;">
+        <h2>Registered Student Records</h2>
+        <div id="studentRecords"></div>
+    </div>
+
+    <script>
+        // Load existing records from local storage
+        const existingRecords = JSON.parse(localStorage.getItem('studentRecords')) || [];
+
+        const registrationSection = document.getElementById('registrationSection');
+        const displaySection = document.getElementById('displaySection');
+        const studentRecords = document.getElementById('studentRecords');
+
+        // Function to display records
+        function displayRecords() {
+            studentRecords.innerHTML = '';
+            existingRecords.forEach(record => {
+                const recordElement = document.createElement('div');
+                recordElement.innerHTML = `
+                    <p><strong>Name:</strong> ${record.name}</p>
+                    <p><strong>ID:</strong> ${record.id}</p>
+                    <p><strong>Email:</strong> ${record.email}</p>
+                    <p><strong>Contact:</strong> ${record.contact}</p>
+                    <button onclick="editRecord('${record.id}')">Edit</button>
+                    <button onclick="deleteRecord('${record.id}')">Delete</button>
+                `;
+                studentRecords.appendChild(recordElement);
+            });
+        }
+
+        // Function to add a new record
+        function addRecord(event) {
+            event.preventDefault();
+            const name = document.getElementById('studentName').value;
+            const id = document.getElementById('studentID').value;
+            const email = document.getElementById('email').value;
+            const contact = document.getElementById('contactNo').value;
+            existingRecords.push({ name, id, email, contact });
+            localStorage.setItem('studentRecords', JSON.stringify(existingRecords));
+            displayRecords();
+            document.getElementById('studentForm').reset();
+        }
+
+        // Function to edit a record
+        function editRecord(id) {
+            const recordIndex = existingRecords.findIndex(record => record.id === id);
+            const record = existingRecords[recordIndex];
+            document.getElementById('studentName').value = record.name;
+            document.getElementById('studentID').value = record.id;
+            document.getElementById('email').value = record.email;
+            document.getElementById('contactNo').value = record.contact;
+            existingRecords.splice(recordIndex, 1);
+            localStorage.setItem('studentRecords', JSON.stringify(existingRecords));
+            displayRecords();
+        }
+
+        // Function to delete a record
+        function deleteRecord(id) {
+            const recordIndex = existingRecords.findIndex(record => record.id === id);
+            existingRecords.splice(recordIndex, 1);
+            localStorage.setItem('studentRecords', JSON.stringify(existingRecords));
+            displayRecords();
+        }
+
+        // Event listener for form submission
+        document.getElementById('studentForm').addEventListener('submit', addRecord);
+
+        // Event listener for display link
+        document.getElementById('displayLink').addEventListener('click', function (event) {
+            event.preventDefault();
+            registrationSection.style.display = 'none';
+            displaySection.style.display = 'block';
+            displayRecords();
+        });
+
+        // Event listener for registration link
+        document.getElementById('registrationLink').addEventListener('click', function (event) {
+            event.preventDefault();
+            registrationSection.style.display = 'block';
+            displaySection.style.display = 'none';
+        });
+
+        // Display existing records on page load
+        displayRecords();
+    </script>
+</body>
+
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="./sty.css">
+</head>
+
+<body>
+
+    <h1>Welcome to the Student Registration System</h1>
+    <p>A platform to manage student records efficiently.</p>
+
+
+    <!-- Inside the <body> tag, after the header -->
+    <form id="studentForm">
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" name="studentName" required>
+    
+        <label for="studentID">Student ID:</label>
+        <input type="number" id="studentID" name="studentID" required>
+    
+        <label for="email">Email ID:</label>
+        <input type="email" id="email" name="email" required>
+    
+        <label for="contactNo">Contact No.:</label>
+        <input type="tel" id="contactNo" name="contactNo" pattern="[0-9]{10}" required>
+    
+        <button type="submit">Submit</button>
+    </form>
+
+
+    <!-- Inside the <body> tag, after the form -->
+    <div id="displaySection">
+        <!-- Student records will be displayed here -->
+    </div>
+
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
